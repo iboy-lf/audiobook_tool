@@ -314,7 +314,7 @@ class ChapterList:
         internal_index = index - 1
 
         # Chapters indicies are 1 based, this list is zero based
-        if internal_index < len(self.chapters):
+        if 0 <= internal_index < len(self.chapters):
             self.chapters.pop(internal_index)
         else:
             print("Chapter list does not contain index: {}".format(index))
@@ -1895,7 +1895,7 @@ if __name__ == "__main__":
     # --- remove_chapter ---
     rc = subparsers.add_parser("remove_chapter", help="Remove a chapter from a list.")
     rc.add_argument("chapter_file", help="Chapter list file.")
-    rc.add_argument("chapter_index", type=int, help="Chapter index to remove.")
+    rc.add_argument("chapter_index", type=int, help="Chapter index to remove (starting at 1).")
     rc.add_argument("--format", choices=book_extensions, default="m4b", help="Book format.")
 
     # --- set_chapters ---
@@ -1997,7 +1997,7 @@ if __name__ == "__main__":
         setChapterTempo(args.format, args.chapter_file, args.tempo)
 
     elif 'remove_chapter' == args.subcommand:
-        removeChapter(args.format, args.hapter_file, args.chapter_index)
+        removeChapter(args.format, args.chapter_file, args.chapter_index)
 
     elif 'set_chapters' == args.subcommand:
         book = AudioBookFactory(args.book_file)
